@@ -23,7 +23,11 @@ export const validateWidgetPackage = (folderPath: string): ValidationResult => {
   let config: WidgetConfig;
   try {
     const raw = fs.readFileSync(configPath, "utf-8");
-    config = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return { valid: false, error: "config.json: root value must be an object" };
+    }
+    config = parsed as WidgetConfig;
   } catch {
     return { valid: false, error: "config.json is not valid JSON" };
   }
