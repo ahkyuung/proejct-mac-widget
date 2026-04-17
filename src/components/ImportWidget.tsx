@@ -62,11 +62,18 @@ export const ImportWidget = ({ onImport }: ImportWidgetProps) => {
 
   const handleImport = async () => {
     setStatus({ type: "idle" });
-    const result = await onImport();
-    if (result.success) {
-      setStatus({ type: "success", message: "위젯을 성공적으로 추가했습니다!" });
-    } else if (result.error !== "cancelled") {
-      setStatus({ type: "error", message: result.error });
+    try {
+      const result = await onImport();
+      if (result.success) {
+        setStatus({ type: "success", message: "위젯을 성공적으로 추가했습니다!" });
+      } else if (result.error !== "cancelled") {
+        setStatus({ type: "error", message: result.error });
+      }
+    } catch (err) {
+      setStatus({
+        type: "error",
+        message: err instanceof Error ? err.message : "위젯 추가 중 오류가 발생했습니다.",
+      });
     }
   };
 
