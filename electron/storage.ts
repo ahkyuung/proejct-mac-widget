@@ -34,6 +34,7 @@ export const getWidgetsDir = (): string => {
 };
 
 export const copyWidgetPackage = (sourcePath: string, folderName: string): void => {
+  ensureDirectories();
   const destPath = path.join(WIDGETS_DIR, folderName);
   if (fs.existsSync(destPath)) {
     throw new Error(`Widget "${folderName}" already exists`);

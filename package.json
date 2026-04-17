@@ -1,7 +1,7 @@
 {
   "name": "proejct-mac-widget",
   "version": "1.0.0",
-  "main": "dist/main/main.js",
+  "main": "dist/main/electron/main.js",
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "build:renderer": "vite build",
