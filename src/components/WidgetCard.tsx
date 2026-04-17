@@ -46,6 +46,9 @@ export const WidgetCard = ({ name, config, actions }: WidgetCardProps) => {
   return (
     <div style={cardStyle}>
       <div style={nameStyle}>{config.name}</div>
+      {name !== config.name && (
+        <div style={{ ...metaStyle, fontStyle: "italic" }}>{name}</div>
+      )}
       <div style={metaStyle}>
         {config.defaultSize.width}×{config.defaultSize.height} · v{config.version}
       </div>
