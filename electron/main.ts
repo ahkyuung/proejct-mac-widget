@@ -21,8 +21,9 @@ const createDashboardWindow = () => {
     backgroundColor: "#0f0f1a",
   });
 
-  if (IS_DEV) {
-    dashboardWindow.loadURL("http://localhost:5173");
+  const devServerUrl = process.env["VITE_DEV_SERVER_URL"];
+  if (IS_DEV && devServerUrl) {
+    dashboardWindow.loadURL(devServerUrl);
   } else {
     dashboardWindow.loadFile(path.join(__dirname, "../renderer/index.html"));
   }
@@ -39,6 +40,9 @@ app.whenReady().then(() => {
 app.on("window-all-closed", () => {
   // macOS: 대시보드를 닫아도 앱은 유지 (위젯은 계속 표시)
   // 위젯이 없을 때만 종료
+  if (process.platform !== "darwin") {
+    app.quit();
+  }
 });
 
 app.on("activate", () => {
