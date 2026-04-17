@@ -1,12 +1,13 @@
 {
   "name": "proejct-mac-widget",
   "version": "1.0.0",
-  "main": "dist/main.js",
+  "main": "dist/main/main.js",
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
-    "build": "tsc && vite build",
-    "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.electron.json",
+    "build": "yarn build:renderer && yarn build:main",
+    "start": "electron ."
   },
   "keywords": [],
   "author": "",
