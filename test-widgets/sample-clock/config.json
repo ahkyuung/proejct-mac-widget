@@ -1,0 +1,22 @@
+{
+  "name": "Sample Clock",
+  "version": "1.0.0",
+  "description": "테스트용 디지털 시계 위젯",
+  "defaultSize": { "width": 300, "height": 120 },
+  "minSize": { "width": 150, "height": 80 },
+  "options": [
+    {
+      "key": "format",
+      "label": "시간 형식",
+      "type": "select",
+      "choices": ["12h", "24h"],
+      "default": "24h"
+    },
+    {
+      "key": "color",
+      "label": "글자 색상",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ]
+}
