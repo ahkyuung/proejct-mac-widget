@@ -60,6 +60,12 @@ export const registerIpcHandlers = () => {
   });
 
   ipcMain.handle("widgets:remove", (_event, folderName: string) => {
+    // Deactivate all active instances of this widget before removing its package
+    const state = readState();
+    const activeInstances = state.activeWidgets.filter((w) => w.widgetName === folderName);
+    for (const instance of activeInstances) {
+      deactivateWidget(instance.id);
+    }
     removeWidgetPackage(folderName);
     notifyDashboard();
     return { success: true };
