@@ -1,6 +1,8 @@
 // electron/main.ts
 import { app, BrowserWindow } from "electron";
 import path from "path";
+import { registerIpcHandlers } from "./ipcHandlers";
+import { restoreWidgets } from "./widgetManager";
 
 let dashboardWindow: BrowserWindow | null = null;
 
@@ -21,9 +23,8 @@ const createDashboardWindow = () => {
     backgroundColor: "#0f0f1a",
   });
 
-  const devServerUrl = process.env["VITE_DEV_SERVER_URL"];
-  if (IS_DEV && devServerUrl) {
-    dashboardWindow.loadURL(devServerUrl);
+  if (IS_DEV) {
+    dashboardWindow.loadURL("http://localhost:5173");
   } else {
     dashboardWindow.loadFile(path.join(__dirname, "../renderer/index.html"));
   }
@@ -34,15 +35,13 @@ const createDashboardWindow = () => {
 };
 
 app.whenReady().then(() => {
+  registerIpcHandlers();
   createDashboardWindow();
+  restoreWidgets();
 });
 
 app.on("window-all-closed", () => {
-  // macOS: 대시보드를 닫아도 앱은 유지 (위젯은 계속 표시)
-  // 위젯이 없을 때만 종료
-  if (process.platform !== "darwin") {
-    app.quit();
-  }
+  // macOS: 대시보드를 닫아도 앱 유지 (위젯 계속 표시)
 });
 
 app.on("activate", () => {
