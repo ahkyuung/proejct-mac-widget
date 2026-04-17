@@ -2210,6 +2210,9 @@ __metadata:
     typescript: "npm:^5.8.3"
     vite: "npm:^6.3.3"
     wait-on: "npm:^8.0.3"
+  dependenciesMeta:
+    "@types/node@22.19.17":
+      unplugged: true
   languageName: unknown
   linkType: soft
 

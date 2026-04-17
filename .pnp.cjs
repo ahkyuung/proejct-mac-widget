@@ -1062,7 +1062,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/node", [\
       ["npm:22.19.17", {\
-        "packageLocation": "../../.yarn/berry/cache/@types-node-npm-22.19.17-d804b75d05-10c0.zip/node_modules/@types/node/",\
+        "packageLocation": "./.yarn/unplugged/@types-node-npm-22.19.17-d804b75d05/node_modules/@types/node/",\
         "packageDependencies": [\
           ["@types/node", "npm:22.19.17"],\
           ["undici-types", "npm:6.21.0"]\
