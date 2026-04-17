@@ -69,7 +69,11 @@ export const OptionField = ({ option, value, onChange }: OptionFieldProps) => {
           type="number"
           style={inputStyle}
           value={Number(value)}
-          onChange={(e) => handleChange(Number(e.target.value))}
+          onChange={(e) => {
+            const raw = e.target.value;
+            if (raw === "") return;
+            handleChange(Number(raw));
+          }}
         />
       )}
       {option.type === "toggle" && (
