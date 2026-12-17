@@ -8,11 +8,7 @@
     "skipLibCheck": true,
     "outDir": "dist/main",
     "rootDir": ".",
-    "resolveJsonModule": true,
-    "typeRoots": [
-      ".yarn/unplugged/@types-node-npm-22.19.17-d804b75d05/node_modules/@types",
-      ".yarn/unplugged/electron-npm-41.2.1-e26602b4a6/node_modules"
-    ]
+    "resolveJsonModule": true
   },
   "include": ["electron/**/*", "src/types/**/*"],
   "exclude": ["node_modules"]
